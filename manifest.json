@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "GrizzlyProxy – Free Proxy & Browser Toolkit",
+  "short_name": "GrizzlyProxy",
+  "version": "1.0.0",
+  "author": "Yeasin Arafat Sadiq (https://sadiqtbh.dev)",
+  "description": "Free proxies, custom proxy connections, bypass lists, user-agent switching, cookie editing, and more.",
+  "homepage_url": "https://grizzlyproxy.ovpnix.xyz",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "GrizzlyProxy"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "proxy",
+    "storage",
+    "privacy",
+    "declarativeNetRequestWithHostAccess",
+    "cookies",
+    "tabs",
+    "webRequest",
+    "webRequestAuthProvider"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/geo-spoof.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/geo-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "minimum_chrome_version": "111",
+  "commands": {
+    "toggle-proxy": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Connect or disconnect the last GrizzlyProxy server"
+    },
+    "open-dashboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Open the GrizzlyProxy dashboard"
+    }
+  }
+}
