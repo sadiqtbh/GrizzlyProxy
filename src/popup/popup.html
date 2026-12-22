@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Yeasin Arafat Sadiq (sadiqtbh.dev)" />
+  <title>GrizzlyProxy – Free Proxy & Browser Toolkit</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-app">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="GrizzlyProxy" class="brand-logo" />
+        <span class="brand-name">GrizzlyProxy</span>
+      </div>
+      <button id="openDashboardBtn" class="icon-btn" title="Open Full Dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+    </header>
+
+    <!-- Status Card -->
+    <section class="status-card" id="statusCard">
+      <div class="status-top">
+        <span class="status-pill" id="statusPill">
+          <span class="dot"></span>
+          <span id="statusText">Disconnected</span>
+        </span>
+        <span class="protocol-badge" id="activeProtocol">DIRECT</span>
+      </div>
+      <div class="active-info" id="activeInfo">
+        <div class="active-location" id="activeLocation">No active proxy</div>
+        <div class="active-host" id="activeHost">Your traffic is using direct connection</div>
+      </div>
+      <button id="disconnectBtn" class="btn btn-danger hidden">Disconnect Proxy</button>
+    </section>
+
+    <!-- Quick Per-Tab Proxy -->
+    <div class="filter-row" id="perTabQuickRow" style="align-items:center;">
+      <span style="font-size:11px;font-weight:700;color:#475569;white-space:nowrap;" id="perTabHostLabel">Tab:</span>
+      <select id="perTabSelect" class="select-input">
+        <option value="">Default (Global / Direct)</option>
+      </select>
+    </div>
+
+    <div id="controlWarning" class="control-warning hidden"></div>
+
+    <!-- Quick Search -->
+    <div class="filter-row">
+      <input type="search" id="proxySearch" class="select-input" placeholder="Search city, country or host…" />
+    </div>
+
+    <!-- Quick Filter -->
+    <div class="filter-row">
+      <select id="countryFilter" class="select-input">
+        <option value="ALL">All countries</option>
+      </select>
+      <button id="refreshBtn" class="btn btn-light" title="Refresh free proxy list">↻</button>
+    </div>
+
+    <!-- Quick Proxy List -->
+    <div class="proxy-list" id="proxyList"></div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <div class="footer-toggles">
+        <label class="mini-toggle" title="WebRTC Leak Protection">
+          <input type="checkbox" id="webrtcToggle" />
+          <span>WebRTC Guard</span>
+        </label>
+        <label class="mini-toggle" title="Spoof GPS Location">
+          <input type="checkbox" id="geoToggle" />
+          <span>GPS Spoof</span>
+        </label>
+      </div>
+      <a href="https://grizzlyproxy.ovpnix.xyz" target="_blank" rel="noopener noreferrer" class="footer-link">grizzlyproxy.ovpnix.xyz</a>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
