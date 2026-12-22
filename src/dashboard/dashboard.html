@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Yeasin Arafat Sadiq (sadiqtbh.dev)" />
+  <title>GrizzlyProxy – Free Proxy & Browser Toolkit</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../../icons/icon48.png" alt="GrizzlyProxy" class="sidebar-logo" />
+        <span class="sidebar-title">GrizzlyProxy</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-label">GENERAL</div>
+          <button class="nav-item active" data-view="proxy-free">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            <span>Proxy Free</span>
+          </button>
+          <button class="nav-item" data-view="my-proxies">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+            <span>My Proxies</span>
+            <span class="nav-badge" id="myProxiesCount">0</span>
+          </button>
+          <button class="nav-item" data-view="per-tab">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <line x1="10" y1="4" x2="10" y2="10"/>
+            </svg>
+            <span>Per-Tab Proxy</span>
+            <span class="nav-badge" id="perTabCount">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">SETTING</div>
+          <button class="nav-item" data-view="bypass-list">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <span>Bypass list</span>
+          </button>
+          <button class="nav-item" data-view="user-agent">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>User agent</span>
+          </button>
+          <button class="nav-item" data-view="basic-setting">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>Basic setting</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">TOOL</div>
+          <button class="nav-item" data-view="cookie-editor">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/>
+              <path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/>
+            </svg>
+            <span>Cookie Editor</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">OTHER</div>
+          <button class="nav-item" data-view="privacy-policy">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+            <span>Privacy policy</span>
+          </button>
+          <button class="nav-item" data-view="terms">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>Terms of Service</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Current IP Card in Sidebar -->
+      <div class="sidebar-current-ip" id="sidebarCurrentIp">
+        <div class="current-ip-header">
+          <div class="current-ip-title">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Current IP</span>
+          </div>
+          <button id="sidebarCheckIpBtn" class="ip-refresh-btn" title="Refresh Current IP">↻</button>
+        </div>
+        <div class="current-ip-rows">
+          <div class="ip-row"><span class="ip-key">IP Address:</span> <span class="ip-val" id="curIpAddr">Checking...</span></div>
+          <div class="ip-row"><span class="ip-key">Country:</span> <span class="ip-val" id="curIpCountry">—</span></div>
+          <div class="ip-row"><span class="ip-key">City:</span> <span class="ip-val" id="curIpCity">—</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="https://grizzlyproxy.ovpnix.xyz" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+          grizzlyproxy.ovpnix.xyz
+        </a>
+        <div style="font-size:11px;color:#9ca3af;margin-top:3px;">
+          By <a href="https://sadiqtbh.dev" target="_blank" rel="noopener noreferrer" class="sidebar-link">Yeasin Arafat Sadiq</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Active Connection Banner (shown when connected) -->
+      <div id="activeBanner" class="active-banner hidden">
+        <div class="active-banner-left">
+          <span class="pulse-dot"></span>
+          <span id="bannerText">Connected to proxy</span>
+        </div>
+        <button id="bannerDisconnectBtn" class="btn btn-danger-sm">Disconnect</button>
+      </div>
+
+      <!-- VIEW 1: Proxy Free -->
+      <section id="view-proxy-free" class="view active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="freeProxyHeading">Free Proxy List - Updated Daily (0 Proxies)</h1>
+            <p class="page-subtitle">Find fresh, working free proxy servers for HTTP, HTTPS, and SOCKS — updated daily</p>
+          </div>
+          <div class="header-controls">
+            <input type="search" id="freeProxySearch" class="input" placeholder="Search city, country or host…" style="width:220px;" />
+            <button id="refreshProxiesBtn" class="btn btn-outline">↻ Refresh</button>
+            <div class="custom-select" id="countryDropdown">
+              <button type="button" class="country-select custom-select-trigger" id="countryDropdownBtn">
+                <span id="countryDropdownLabel">Choose a country</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="custom-select-menu hidden" id="countryDropdownMenu"></div>
+            </div>
+          </div>
+        </div>
+        <div id="freeProxyGroups" class="country-groups"></div>
+      </section>
+
+      <!-- VIEW 2: My Proxies -->
+      <section id="view-my-proxies" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Proxies</h1>
+            <p class="page-subtitle">Add, import, and manage your custom HTTP, HTTPS, SOCKS4, or SOCKS5 proxies</p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Add Custom Proxy</h2>
+          <form id="addProxyForm" class="form-grid">
+            <input type="text" id="customName" class="input" placeholder="Label (e.g. My US VPS)" />
+            <select id="customProtocol" class="input">
+              <option value="HTTP">HTTP</option>
+              <option value="HTTPS">HTTPS</option>
+              <option value="SOCKS5">SOCKS5</option>
+              <option value="SOCKS4">SOCKS4</option>
+            </select>
+            <input type="text" id="customHost" class="input" placeholder="Host / IP *" required />
+            <input type="number" id="customPort" class="input" placeholder="Port *" min="1" max="65535" required />
+            <input type="text" id="customUser" class="input" placeholder="Username (optional)" />
+            <input type="password" id="customPass" class="input" placeholder="Password (optional)" />
+            <button type="submit" class="btn btn-primary">Add Proxy</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Bulk Import / Upload (.txt or .json)</h2>
+          <p class="hint">One per line: <code>host:port</code>, <code>protocol://host:port</code>, <code>host:port:username:password</code>, or upload a <code>.txt</code> / <code>.json</code> proxy list file.</p>
+          <textarea id="bulkProxyInput" class="textarea" rows="4" placeholder="192.0.2.10:8080&#10;socks5://198.51.100.5:1080&#10;203.0.113.8:3128:user:pass"></textarea>
+          <div class="actions-row">
+            <button id="bulkImportBtn" class="btn btn-primary">Import Proxies</button>
+            <label class="btn btn-outline file-btn">
+              Upload .txt / .json
+              <input type="file" id="proxyFileUpload" accept=".txt,.json,text/plain,application/json" hidden />
+            </label>
+            <span id="importProxyStatus" class="save-status"></span>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Saved Proxies</h2>
+          <div id="myProxiesGrid" class="proxy-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2B: Per-Tab Proxy -->
+      <section id="view-per-tab" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Per-Tab Proxy</h1>
+            <p class="page-subtitle">Assign a dedicated proxy to specific domains without routing your entire browser</p>
+          </div>
+          <div class="header-controls">
+            <button id="refreshTabsBtn" class="btn btn-outline">↻ Refresh Tabs</button>
+            <button id="clearPerTabBtn" class="btn btn-danger-sm">Clear All Rules</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Open Browser Tabs</h2>
+          <p class="hint">Select a proxy for any open tab below. Chrome proxy settings are global, so rules apply by hostname: every tab and subresource for that domain (and its subdomains) uses the chosen proxy, via a dynamic PAC script. Domain rules take priority over the bypass list.</p>
+          <div id="perTabList" class="cookies-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Active Per-Tab / Domain Rules</h2>
+          <div id="perTabRulesList" class="cookies-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Bypass List -->
+      <section id="view-bypass-list" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Bypass List</h1>
+            <p class="page-subtitle">Websites, domains, and IP ranges that will bypass the proxy and connect directly</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h2 class="card-title">Excluded Domains &amp; CIDR Ranges</h2>
+          <p class="hint">Enter one host, wildcard domain (e.g. <code>*.ovpnix.xyz</code>), or IP/CIDR per line.</p>
+          <textarea id="bypassTextarea" class="textarea" rows="10"></textarea>
+          <div class="actions-row">
+            <button id="saveBypassBtn" class="btn btn-primary">Save Bypass List</button>
+            <button id="resetBypassBtn" class="btn btn-outline">Reset to Defaults</button>
+            <span id="bypassStatus" class="save-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: User Agent -->
+      <section id="view-user-agent" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">User Agent</h1>
+            <p class="page-subtitle">Spoof your browser User-Agent header across all requests</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Enable User-Agent Spoofing</div>
+              <div class="setting-desc">Overrides the HTTP User-Agent header sent to websites</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="uaEnabledToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="uaPresetSelect">Preset Profiles</label>
+            <select id="uaPresetSelect" class="input"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="uaCustomInput">Custom User-Agent String</label>
+            <textarea id="uaCustomInput" class="textarea" rows="3" placeholder="Mozilla/5.0 ..."></textarea>
+          </div>
+
+          <div class="actions-row">
+            <button id="saveUaBtn" class="btn btn-primary">Apply User-Agent</button>
+            <span id="uaStatus" class="save-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: Basic Setting -->
+      <section id="view-basic-setting" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Basic Setting</h1>
+            <p class="page-subtitle">Privacy protection, GPS spoofing, and local configuration management</p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">WebRTC Leak Protection</div>
+              <div class="setting-desc">Prevents your real IP address from leaking via WebRTC (disables non-proxied UDP)</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingWebrtcToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Auto-Restore Proxy on Startup</div>
+              <div class="setting-desc">Automatically reconnect your last active proxy when Chrome starts</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingAutoRestoreToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Spoof GPS Location</div>
+              <div class="setting-desc">Override browser Geolocation API coordinates to match your proxy region</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingGeoToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="geo-box">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="settingGeoMatchProxy" />
+              <span>Automatically match GPS coordinates to connected proxy country</span>
+            </label>
+            <div class="geo-coords">
+              <div>
+                <label class="field-label" for="geoLat">Latitude</label>
+                <input type="number" step="any" id="geoLat" class="input" />
+              </div>
+              <div>
+                <label class="field-label" for="geoLng">Longitude</label>
+                <input type="number" step="any" id="geoLng" class="input" />
+              </div>
+              <button id="saveGeoBtn" class="btn btn-primary" style="align-self:end;">Save GPS</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Backup &amp; Restore (100% Local)</h2>
+          <p class="hint">Export or import your proxies, bypass list, and settings as a JSON file. No account or cloud sync needed. Warning: the backup file contains proxy passwords in plain text — keep it private.</p>
+          <div class="actions-row">
+            <button id="exportSettingsBtn" class="btn btn-outline">Export JSON</button>
+            <label class="btn btn-outline file-btn">
+              Import JSON
+              <input type="file" id="importSettingsInput" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: Cookie Editor -->
+      <section id="view-cookie-editor" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Cookie Editor</h1>
+            <p class="page-subtitle">Inspect, edit, add, export, and delete browser cookies locally</p>
+          </div>
+          <div class="header-controls">
+            <input type="text" id="cookieDomainInput" class="input" placeholder="Filter domain (e.g. ovpnix.xyz)" style="width:240px;" />
+            <button id="loadCookiesBtn" class="btn btn-primary">Load Cookies</button>
+            <button id="exportCookiesBtn" class="btn btn-outline">Export JSON</button>
+            <button id="clearCookiesBtn" class="btn btn-danger-sm">Clear Domain</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="card-title">Add / Update Cookie</h2>
+          <form id="addCookieForm" class="form-grid">
+            <input type="text" id="cookieUrl" class="input" placeholder="URL (e.g. https://example.com) *" required />
+            <input type="text" id="cookieName" class="input" placeholder="Cookie Name *" required />
+            <input type="text" id="cookieValue" class="input" placeholder="Cookie Value *" required />
+            <input type="text" id="cookiePath" class="input" placeholder="Path (default /)" value="/" />
+            <button type="submit" class="btn btn-primary">Save Cookie</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div id="cookiesTableWrap" class="cookies-list"></div>
+        </div>
+      </section>
+
+
+      <!-- VIEW 7: Privacy Policy -->
+      <section id="view-privacy-policy" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Privacy Policy</h1>
+            <p class="page-subtitle">GrizzlyProxy · grizzlyproxy.ovpnix.xyz</p>
+          </div>
+        </div>
+        <div class="panel-card prose">
+          <h2>No Account, No Telemetry — With Honest Exceptions</h2>
+          <p>GrizzlyProxy needs no account, registration, or sign-in, and collects no analytics or usage tracking. Your saved proxies, bypass list and User-Agent preferences are stored only in your browser via <code>chrome.storage.local</code> (proxy passwords are stored as plain text there, like most browser extensions — protect your browser profile).</p>
+          <ul>
+            <li><strong>Proxy operators see proxied traffic:</strong> when you connect to any proxy, that server can see the sites you visit through it (and plain-HTTP content). Free public proxies are third-party servers — never send sensitive logins through them; use your own trusted HTTPS/SOCKS5 proxy for sensitive work.</li>
+            <li><strong>IP check:</strong> the Current IP card and the connection test ask ipwho.is / api.ipify.org what your current IP is, so those services see the IP making the request (your proxy exit IP while connected).</li>
+            <li><strong>Free proxy lists:</strong> the list refreshes from grizzlyproxy.ovpnix.xyz, ProxyScrape and GeoNode, and country flags load from flagcdn.com. Those requests reveal your IP address to those services, like any website visit.</li>
+            <li><strong>GPS spoofing:</strong> a small content script runs on pages only to answer Geolocation API calls with your chosen coordinates when you enable it. It does not read page content.</li>
+            <li><strong>Leak Protection:</strong> built-in WebRTC IP handling protection helps prevent your real IP leaking around the proxy.</li>
+          </ul>
+          <p>For more information, visit <a href="https://grizzlyproxy.ovpnix.xyz" target="_blank" rel="noopener noreferrer">grizzlyproxy.ovpnix.xyz</a> · Support: <a href="mailto:mail@sadiqtbh.dev">mail@sadiqtbh.dev</a> · Built by <a href="https://sadiqtbh.dev" target="_blank" rel="noopener noreferrer">Yeasin Arafat Sadiq</a> (<a href="mailto:mail@sadiqtbh.dev">mail@sadiqtbh.dev</a>).</p>
+        </div>
+      </section>
+
+      <!-- VIEW 8: Terms of Service -->
+      <section id="view-terms" class="view">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Terms of Service</h1>
+            <p class="page-subtitle">GrizzlyProxy · grizzlyproxy.ovpnix.xyz</p>
+          </div>
+        </div>
+        <div class="panel-card prose">
+          <h2>Acceptable Use &amp; Disclaimer</h2>
+          <p>By using GrizzlyProxy, you agree to use the extension responsibly and in compliance with applicable local laws and network policies.</p>
+          <ul>
+            <li><strong>Public Proxies:</strong> Free public proxies listed in the extension are third-party servers. GrizzlyProxy does not control their uptime, speed, or logging policies. Avoid transmitting sensitive credentials over untrusted public HTTP proxies.</li>
+            <li><strong>Bring Your Own Proxy:</strong> For sensitive tasks, use your own trusted HTTPS or SOCKS5 proxy via <strong>My Proxies</strong>.</li>
+            <li><strong>No Warranty:</strong> The extension is provided "as is" without warranty of any kind.</li>
+          </ul>
+          <p>Official website: <a href="https://grizzlyproxy.ovpnix.xyz" target="_blank" rel="noopener noreferrer">grizzlyproxy.ovpnix.xyz</a> · Support: <a href="mailto:mail@sadiqtbh.dev">mail@sadiqtbh.dev</a> · Developed by <a href="https://sadiqtbh.dev" target="_blank" rel="noopener noreferrer">Yeasin Arafat Sadiq</a> (<a href="mailto:mail@sadiqtbh.dev">mail@sadiqtbh.dev</a>).</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
