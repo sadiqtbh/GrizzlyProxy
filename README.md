@@ -84,7 +84,7 @@ See your current IP, country and city at a glance. Press **Alt+Shift+P** to conn
 
 ## Install
 
-- **Chrome Web Store:** coming soon — this page will link the listing as soon as it is live.
+- **Chrome Web Store (recommended):** <a href="https://chromewebstore.google.com/detail/bjghbihncjpkjpbhppjgakdkpeepfcbh"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Available in the Chrome Web Store" width="206" height="58"></a> [Add GrizzlyProxy to Chrome](https://chromewebstore.google.com/detail/bjghbihncjpkjpbhppjgakdkpeepfcbh)
 - **Manual / development:** download this repository, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`.
 - Works in Chrome and other Chromium-based browsers that support Manifest V3.
 
