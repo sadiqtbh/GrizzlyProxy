@@ -2,7 +2,7 @@
   <img src="icons/icon128.png" width="112" height="112" alt="GrizzlyProxy icon" />
 </p>
 
-<h1 align="center">GrizzlyProxy</h1>
+<h1 align="center">[Open Source] GrizzlyProxy</h1>
 
 <p align="center"><strong>Free proxies, per-domain routing and browser tools — in one extension. No account. Everything stays on your device.</strong></p>
 
