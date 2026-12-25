@@ -1,3 +1,13 @@
+
+> [!IMPORTANT]
+> **🌟 100% Open Source & Free** — the full source code is public in this repo under the [MIT license](LICENSE). If it helps you, [⭐ star this repo](https://github.com/sadiqtbh/GrizzlyProxy/stargazers) — it really helps other people find it.
+
+<div align="center">
+
+[![GitHub stars](https://img.shields.io/github/stars/sadiqtbh/GrizzlyProxy?style=for-the-badge&logo=github)](https://github.com/sadiqtbh/GrizzlyProxy/stargazers)
+
+</div>
+
 <p align="center">
   <img src="icons/icon128.png" width="112" height="112" alt="GrizzlyProxy icon" />
 </p>
